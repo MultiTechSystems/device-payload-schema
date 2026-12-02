@@ -98,9 +98,8 @@ definitions:
         optional: true
       - name: region
         type: string
-        description: "Region identifier"
+        description: "Region identifier: EU868, US915, CN779, EU433, AU915, CN470, AS923, KR920, IN865 or RU864"
         example: "EU868"
-        enum: ["EU868", "US915", "CN779", "EU433", "AU915", "CN470", "AS923", "KR920", "IN865", "RU864"]
       - name: hwspec
         type: string
         description: "Hardware specification"
@@ -135,8 +134,7 @@ definitions:
         optional: true
       - name: protocol_format
         type: string
-        description: "Protocol format for data plane"
-        enum: ["json", "protobuf", "nsgw"]
+        description: "Protocol format for data plane: json, protobuf or nsgw"
         optional: true
       - name: gps_enable
         type: bool

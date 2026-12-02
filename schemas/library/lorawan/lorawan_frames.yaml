@@ -40,7 +40,7 @@ definitions:
       - name: mtype
         type: u8[5:7]
         description: "Message Type"
-        enum:
+        lookup:
           0: Join-Request
           1: Join-Accept
           2: Unconfirmed Data Up
@@ -383,7 +383,7 @@ test_vectors:
     description: "Unconfirmed data uplink header"
     payload: "40"
     expected:
-      mtype: 2
+      mtype: "Unconfirmed Data Up"
       rfu: 0
       major: 0
 
@@ -391,7 +391,7 @@ test_vectors:
     description: "Confirmed data downlink header"
     payload: "A0"
     expected:
-      mtype: 5
+      mtype: "Confirmed Data Down"
       rfu: 0
       major: 0
 
