@@ -6,7 +6,7 @@
 - 'name': 'mtype'
   'type': 'u8[5:7]'
   'description': 'Message Type'
-  'enum':
+  'lookup':
     0: 'Join-Request'
     1: 'Join-Accept'
     2: 'Unconfirmed Data Up'
@@ -28,6 +28,6 @@
   'description': 'Confirmed data downlink header'
   'source': 'spec-example'
   'expected':
-    'mtype': 5
+    'mtype': 'Confirmed Data Down'
     'rfu': 0
     'major': 0

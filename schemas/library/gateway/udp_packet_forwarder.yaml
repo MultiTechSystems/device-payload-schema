@@ -133,7 +133,6 @@ definitions:
       - name: modu
         type: string
         description: "Modulation: 'LORA' or 'FSK'"
-        enum: ["LORA", "FSK"]
       - name: datr
         type: string
         description: "Data rate (LoRa: 'SFxxBWyyy', FSK: bitrate)"
@@ -249,7 +248,6 @@ definitions:
       - name: modu
         type: string
         description: "Modulation: 'LORA' or 'FSK'"
-        enum: ["LORA", "FSK"]
       - name: datr
         type: string
         description: "Data rate"
@@ -296,17 +294,16 @@ definitions:
         fields:
           - name: error
             type: string
-            description: "Error code if transmission failed"
+            description: "Error code if transmission failed: NONE, TOO_LATE, TOO_EARLY, COLLISION_PACKET, COLLISION_BEACON, TX_FREQ, TX_POWER or GPS_UNLOCKED"
             optional: true
-            enum:
-              - "NONE"           # Packet transmitted OK
-              - "TOO_LATE"       # Rejected - too late for timestamp
-              - "TOO_EARLY"      # Rejected - too early for timestamp
-              - "COLLISION_PACKET"  # Rejected - collision with another packet
-              - "COLLISION_BEACON"  # Rejected - collision with beacon
-              - "TX_FREQ"        # Rejected - invalid TX frequency
-              - "TX_POWER"       # Rejected - invalid TX power
-              - "GPS_UNLOCKED"   # Rejected - GPS unlocked for Class B
+            # NONE              Packet transmitted OK
+            # TOO_LATE          Rejected - too late for timestamp
+            # TOO_EARLY         Rejected - too early for timestamp
+            # COLLISION_PACKET  Rejected - collision with another packet
+            # COLLISION_BEACON  Rejected - collision with beacon
+            # TX_FREQ           Rejected - invalid TX frequency
+            # TX_POWER          Rejected - invalid TX power
+            # GPS_UNLOCKED      Rejected - GPS unlocked for Class B
 
 # =============================================================================
 # DATA RATE ENCODING
